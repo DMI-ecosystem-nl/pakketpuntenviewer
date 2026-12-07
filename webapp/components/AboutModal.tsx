@@ -8,7 +8,7 @@ interface AboutModalProps {
 }
 
 export default function AboutModal({ isOpen, onClose }: AboutModalProps) {
-  const [activeTab, setActiveTab] = useState<'about' | 'sources' | 'usage' | 'links'>('about');
+  const [activeTab, setActiveTab] = useState<'about' | 'sources' | 'usage' | 'links' | 'media'>('about');
   const contentRef = useRef<HTMLDivElement>(null);
 
   // Reset scroll position when tab changes
@@ -79,6 +79,16 @@ export default function AboutModal({ isOpen, onClose }: AboutModalProps) {
           >
             Links
           </button>
+          <button
+            onClick={() => setActiveTab('media')}
+            className={`py-3 px-3 sm:px-4 font-medium text-xs sm:text-sm border-b-2 transition-colors whitespace-nowrap ${
+              activeTab === 'media'
+                ? 'border-primary text-primary'
+                : 'border-transparent text-subtle-foreground hover:text-muted-foreground'
+            }`}
+          >
+            In de media
+          </button>
         </div>
 
         {/* Content */}
@@ -113,7 +123,9 @@ export default function AboutModal({ isOpen, onClose }: AboutModalProps) {
                 <h4 className="text-md font-semibold text-foreground mb-2">Dankbetuiging</h4>
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   Dit prototype is gebaseerd op een concept van en in samenwerking met de{' '}
-                  <strong>Gemeente Zwolle</strong>, waarvoor dank!
+                  <strong>Gemeente Zwolle</strong>, waarvoor dank! Op basis van dit idee hebben{' '}
+                  <strong>Ida Poortinga</strong> en <strong>Robbert Janssen</strong> de app samen
+                  ontwikkeld.
                 </p>
               </section>
 
@@ -482,6 +494,45 @@ License: MIT`}
               </div>
             </div>
           )}
+
+          {activeTab === 'media' && (
+            <div className="space-y-6">
+              <section>
+                <h3 className="text-lg font-semibold text-foreground mb-3">In de media</h3>
+                <p className="text-sm text-muted-foreground">
+                  Artikelen die data of kaarten uit de Pakketpuntenviewer gebruiken, of over de viewer schrijven.
+                  Kent u een artikel dat hier ontbreekt? Meld het via{' '}
+                  <a
+                    href="https://github.com/robbertj85/pakketpunten/issues"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-primary hover:underline"
+                  >
+                    GitHub
+                  </a>
+                  .
+                </p>
+              </section>
+
+              <section>
+                <h4 className="text-md font-semibold text-foreground mb-3">Artikelen met data uit de viewer</h4>
+                <div className="space-y-3">
+                  {MEDIA_DATA_ARTICLES.map((item) => (
+                    <MediaCard key={item.url} {...item} />
+                  ))}
+                </div>
+              </section>
+
+              <section>
+                <h4 className="text-md font-semibold text-foreground mb-3">Artikelen over de viewer</h4>
+                <div className="space-y-3">
+                  {MEDIA_ABOUT_ARTICLES.map((item) => (
+                    <MediaCard key={item.url} {...item} />
+                  ))}
+                </div>
+              </section>
+            </div>
+          )}
         </div>
 
         {/* Footer */}
@@ -494,6 +545,74 @@ License: MIT`}
           </button>
         </div>
       </div>
+    </div>
+  );
+}
+
+// Media coverage. Newest first within each group.
+interface MediaArticle {
+  title: string;
+  outlet: string;
+  date?: string;
+  summary: string;
+  url: string;
+  note?: string;
+}
+
+const MEDIA_DATA_ARTICLES: MediaArticle[] = [
+  {
+    title: 'De wereld achter het pakketpunt: vaste waarde, wankel verdienmodel',
+    outlet: 'Het Financieele Dagblad',
+    date: '27 november 2026',
+    summary: 'Achtergrondverhaal over het verdienmodel van pakketpunten, met data uit de Pakketpuntenviewer.',
+    url: 'https://specials.fd.nl/de-wereld-achter-het-pakketpunt-vaste-waarde-wankel-verdienmodel',
+    note: 'Achter betaalmuur',
+  },
+  {
+    title: 'Gemeente Tilburg waarschuwt pakketbezorgers voor verkeersonveilige situaties',
+    outlet: 'Omroep Tilburg',
+    date: '11 mei 2026',
+    summary: 'De gemeente Tilburg spreekt pakketbezorgers aan op gevaarlijk parkeren. Het artikel toont een kaart van alle 231 pakketpunten in de gemeente uit de Pakketpuntenviewer.',
+    url: 'https://www.omroeptilburg.nl/regio/tilburg/gemeente-tilburg-waarschuwt-pakketbezorgers-voor-verkeersonveilige-situaties/',
+  },
+];
+
+const MEDIA_ABOUT_ARTICLES: MediaArticle[] = [
+  {
+    title: 'Gemeenten krijgen grip op pakketpunten dankzij nieuwe viewer',
+    outlet: 'Smart Zwolle',
+    date: '26 november 2025',
+    summary: 'Aankondiging van de Pakketpuntenviewer, die begon als idee van de gemeente Zwolle.',
+    url: 'https://smartzwolle.nl/gemeenten-krijgen-grip-op-pakketpunten-dankzij-nieuwe-viewer',
+  },
+  {
+    title: 'Dankzij speciale viewer weten gemeenten waar hun pakketpunten zijn',
+    outlet: 'DMI-ecosysteem',
+    date: '24 november 2025',
+    summary: 'Hoe de viewer gemeenten laat zien waar pakketpunten en pakketkluizen staan, met loopafstanden, downloads en een API.',
+    url: 'https://dmi-ecosysteem.nl/blog/dankzij-speciale-viewer-weten-gemeenten-waar-hun-pakketpunten-zijn/',
+  },
+];
+
+function MediaCard({ title, outlet, date, summary, url, note }: MediaArticle) {
+  return (
+    <div className="border border-border rounded-lg p-4 hover:border-primary/50 transition">
+      <h5 className="font-semibold text-foreground mb-1">{title}</h5>
+      <p className="text-xs text-subtle-foreground mb-2">
+        {[outlet, date, note].filter(Boolean).join(' | ')}
+      </p>
+      <p className="text-sm text-muted-foreground mb-3">{summary}</p>
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center text-sm text-primary hover:text-primary font-medium"
+      >
+        <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+        </svg>
+        Lees artikel
+      </a>
     </div>
   );
 }

@@ -772,6 +772,14 @@ export default function Home() {
           >
             Info over databronnen
           </button>
+          <a
+            href="https://parcelpoints.eu"
+            target="_blank"
+            rel="noopener"
+            className="text-primary hover:underline py-1 text-center"
+          >
+            Historische data en Europese dekking
+          </a>
           {data && (
             <p className="text-center sm:text-right">
               Update: {new Date(data.metadata.generated_at).toLocaleDateString('nl-NL')}
