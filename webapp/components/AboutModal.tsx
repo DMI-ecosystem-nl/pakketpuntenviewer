@@ -124,7 +124,24 @@ export default function AboutModal({ isOpen, onClose }: AboutModalProps) {
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   Dit prototype is gebaseerd op een concept van en in samenwerking met de{' '}
                   <strong>Gemeente Zwolle</strong>, waarvoor dank! Op basis van dit idee hebben{' '}
-                  <strong>Ida Poortinga</strong> en <strong>Robbert Janssen</strong> de app samen
+                  <a
+                    href="https://github.com/Ida-BirdsEye"
+                    target="_blank"
+                    rel="noopener"
+                    className="font-semibold text-primary hover:underline"
+                  >
+                    Ida Poortinga
+                  </a>{' '}
+                  en{' '}
+                  <a
+                    href="https://github.com/robbertj85"
+                    target="_blank"
+                    rel="noopener"
+                    className="font-semibold text-primary hover:underline"
+                  >
+                    Robbert Janssen
+                  </a>{' '}
+                  de app samen
                   ontwikkeld voor het{' '}
                   <a
                     href="https://dmi-ecosysteem.nl/"
