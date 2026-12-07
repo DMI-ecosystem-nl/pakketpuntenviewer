@@ -136,13 +136,18 @@ export default function AboutModal({ isOpen, onClose }: AboutModalProps) {
                   </a>
                   .
                 </p>
-                <p className="text-sm text-muted-foreground leading-relaxed mt-2">
-                  Vragen of opmerkingen? Mail het DMI-team via{' '}
-                  <a href="mailto:dmiteam@minienw.nl" className="text-primary hover:underline">
-                    dmiteam@minienw.nl
+                <div className="mt-3">
+                  <a
+                    href="mailto:dmiteam@minienw.nl"
+                    title="dmiteam@minienw.nl"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-primary/40 text-primary rounded-lg hover:bg-accent hover:border-primary transition font-medium text-xs"
+                  >
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                    Contact
                   </a>
-                  .
-                </p>
+                </div>
               </section>
 
               <section>
