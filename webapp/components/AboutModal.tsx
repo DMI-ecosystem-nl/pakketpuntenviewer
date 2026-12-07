@@ -125,7 +125,23 @@ export default function AboutModal({ isOpen, onClose }: AboutModalProps) {
                   Dit prototype is gebaseerd op een concept van en in samenwerking met de{' '}
                   <strong>Gemeente Zwolle</strong>, waarvoor dank! Op basis van dit idee hebben{' '}
                   <strong>Ida Poortinga</strong> en <strong>Robbert Janssen</strong> de app samen
-                  ontwikkeld.
+                  ontwikkeld voor het{' '}
+                  <a
+                    href="https://dmi-ecosysteem.nl/"
+                    target="_blank"
+                    rel="noopener"
+                    className="text-primary hover:underline"
+                  >
+                    DMI-ecosysteem
+                  </a>
+                  .
+                </p>
+                <p className="text-sm text-muted-foreground leading-relaxed mt-2">
+                  Vragen of opmerkingen? Mail het DMI-team via{' '}
+                  <a href="mailto:dmiteam@minienw.nl" className="text-primary hover:underline">
+                    dmiteam@minienw.nl
+                  </a>
+                  .
                 </p>
               </section>
 
