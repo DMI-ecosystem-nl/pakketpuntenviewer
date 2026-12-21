@@ -1,4 +1,4 @@
-{"metadata": {"method": "dpd-cache-plus-osm", "sources": ["data/dpd_all_locations.json (Budbee entries)", "OpenStreetMap Overpass API (brand=Budbee)"], "country": "Netherlands", "note": "For complete coverage (~1000+ locations), request API access at onboarding@budbee.com", "total_locations": 237, "fetched_at": "2026-12-07T10:17:19.130446+00:00"},
+{"metadata": {"method": "dpd-cache-plus-osm", "sources": ["data/dpd_all_locations.json (Budbee entries)", "OpenStreetMap Overpass API (brand=Budbee)"], "country": "Netherlands", "note": "For complete coverage (~1000+ locations), request API access at onboarding@budbee.com", "total_locations": 239, "fetched_at": "2026-12-21T08:17:11.435348+00:00"},
 "locations": [
 {"locatieNaam":"UR184 Pakketautomaat Budbee","straatNaam":"BOTERHOEK","straatNr":"21","postcode":"5683AS","city":"BEST","latitude":51.51155,"longitude":5.39399,"puntType":"automaat","source":"dpd_cache"},
 {"locatieNaam":"UR342 Pakketautomaat Budbee","straatNaam":"HERENWEG","straatNr":"8","postcode":"3732CM","city":"DE BILT","latitude":52.10935428,"longitude":5.182193291,"puntType":"automaat","source":"dpd_cache"},
@@ -41,7 +41,6 @@
 {"locatieNaam":"UR198 Pakketautomaat Budbee","straatNaam":"ZONNEPLEIN","straatNr":"31","postcode":"4624BC","city":"BERGEN OP ZOOM","latitude":51.48583,"longitude":4.309813,"puntType":"automaat","source":"dpd_cache"},
 {"locatieNaam":"UR202 Pakketautomaat Budbee","straatNaam":"ZWANENVELD","straatNr":"5505","postcode":"6538TZ","city":"NIJMEGEN","latitude":51.823418,"longitude":5.79875,"puntType":"automaat","source":"dpd_cache"},
 {"locatieNaam":"UR211 Pakketautomaat Budbee","straatNaam":"BROUWHORST","straatNr":"49","postcode":"5704EG","city":"HELMOND","latitude":51.47006,"longitude":5.701972,"puntType":"automaat","source":"dpd_cache"},
-{"locatieNaam":"UR214 Pakketautomaat Budbee","straatNaam":"TORENSTRAAT","straatNr":"1","postcode":"5701SH","city":"HELMOND","latitude":51.484795,"longitude":5.654075,"puntType":"automaat","source":"dpd_cache"},
 {"locatieNaam":"UR218 Pakketautomaat Budbee","straatNaam":"WALSTRAAT","straatNr":"71","postcode":"6131CV","city":"SITTARD","latitude":50.997448,"longitude":5.866659,"puntType":"automaat","source":"dpd_cache"},
 {"locatieNaam":"UR220 Pakketautomaat Budbee","straatNaam":"MARKT","straatNr":"6","postcode":"6372AT","city":"LANDGRAAF","latitude":50.891365,"longitude":6.015814,"puntType":"automaat","source":"dpd_cache"},
 {"locatieNaam":"UR222 Pakketautomaat Budbee","straatNaam":"HOMERUSPLEIN","straatNr":"9","postcode":"6411AW","city":"HEERLEN","latitude":50.88637,"longitude":5.969761,"puntType":"automaat","source":"dpd_cache"},
@@ -61,7 +60,7 @@
 {"locatieNaam":"UR295 Pakketautomaat Budbee","straatNaam":"NIEUWSTRAAT","straatNr":"169","postcode":"7605AD","city":"ALMELO","latitude":52.348606,"longitude":6.650959,"puntType":"automaat","source":"dpd_cache"},
 {"locatieNaam":"UR303 Pakketautomaat Budbee","straatNaam":"BURG GROTHESTRAAT","straatNr":"2","postcode":"3761CM","city":"SOEST","latitude":52.18741,"longitude":5.293802,"puntType":"automaat","source":"dpd_cache"},
 {"locatieNaam":"UR307 Pakketautomaat Budbee","straatNaam":"SLUISHOOFD","straatNr":"2","postcode":"3961KW","city":"WIJK BIJ DUURSTEDE","latitude":51.97358,"longitude":5.327107,"puntType":"automaat","source":"dpd_cache"},
-{"locatieNaam":"UR316 Pakketautomaat Budbee","straatNaam":"BOURGONDISCHELAAN","straatNr":"14-28","postcode":"1181DD","city":"AMSTELVEEN","latitude":52.31799,"longitude":4.86604,"puntType":"automaat","source":"dpd_cache"},
+{"locatieNaam":"UR316 Pakketautomaat Budbee","straatNaam":"BOURGONDISCHELAAN","straatNr":"14-28","postcode":"1181DD","city":"AMSTELVEEN","latitude":52.31791,"longitude":4.86552,"puntType":"automaat","source":"dpd_cache"},
 {"locatieNaam":"UR326 Pakketautomaat Budbee","straatNaam":"EIKENLAAN","straatNr":"39","postcode":"9741EH","city":"GRONINGEN","latitude":53.23296,"longitude":6.55298,"puntType":"automaat","source":"dpd_cache"},
 {"locatieNaam":"UR329 Pakketautomaat Budbee","straatNaam":"EMMAPLEIN","straatNr":"2","postcode":"3701DA","city":"ZEIST","latitude":52.086815,"longitude":5.240271,"puntType":"automaat","source":"dpd_cache"},
 {"locatieNaam":"UR350 Pakketautomaat Budbee","straatNaam":"BOGAARDPLEIN","straatNr":"22","postcode":"2284DM","city":"RIJSWIJK","latitude":52.036015,"longitude":4.315156,"puntType":"automaat","source":"dpd_cache"},
@@ -154,13 +153,12 @@
 {"locatieNaam":"Budbee","straatNaam":"","straatNr":"","postcode":"","city":"","latitude":53.1625774,"longitude":6.3905223,"puntType":"automaat","source":"osm","osm_id":10199317390},
 {"locatieNaam":"Budbee Box","straatNaam":"","straatNr":"","postcode":"","city":"","latitude":52.0307453,"longitude":5.6470369,"puntType":"automaat","source":"osm","osm_id":10716804823},
 {"locatieNaam":"Budbee","straatNaam":"","straatNr":"","postcode":"","city":"","latitude":51.9966074,"longitude":4.3529355,"puntType":"automaat","source":"osm","osm_id":10891488990},
-{"locatieNaam":"Budbee","straatNaam":"","straatNr":"","postcode":"","city":"","latitude":53.2294402,"longitude":6.5444885,"puntType":"automaat","source":"osm","osm_id":10989635755},
+{"locatieNaam":"Budbee","straatNaam":"","straatNr":"","postcode":"","city":"","latitude":53.2294286,"longitude":6.5444855,"puntType":"automaat","source":"osm","osm_id":10989635755},
 {"locatieNaam":"Budbee","straatNaam":"","straatNr":"","postcode":"","city":"","latitude":51.9484411,"longitude":6.0209552,"puntType":"automaat","source":"osm","osm_id":11163506472},
 {"locatieNaam":"Budbee","straatNaam":"","straatNr":"","postcode":"","city":"","latitude":53.2133653,"longitude":6.5560168,"puntType":"automaat","source":"osm","osm_id":11220471361},
 {"locatieNaam":"Budbee","straatNaam":"","straatNr":"","postcode":"","city":"","latitude":52.9886814,"longitude":6.5805918,"puntType":"automaat","source":"osm","osm_id":11483053280},
 {"locatieNaam":"Budbee","straatNaam":"","straatNr":"","postcode":"","city":"","latitude":51.4350291,"longitude":5.4513471,"puntType":"automaat","source":"osm","osm_id":12051772307},
 {"locatieNaam":"Budbee","straatNaam":"","straatNr":"","postcode":"","city":"","latitude":53.2248136,"longitude":6.5624766,"puntType":"automaat","source":"osm","osm_id":12102987426},
-{"locatieNaam":"Budbee","straatNaam":"","straatNr":"","postcode":"","city":"","latitude":51.9163111,"longitude":4.4858437,"puntType":"automaat","source":"osm","osm_id":12153917234},
 {"locatieNaam":"Budbee","straatNaam":"","straatNr":"","postcode":"","city":"","latitude":52.0555324,"longitude":4.3142154,"puntType":"automaat","source":"osm","osm_id":12228096722},
 {"locatieNaam":"Budbee","straatNaam":"","straatNr":"","postcode":"","city":"","latitude":52.0052856,"longitude":4.3909462,"puntType":"automaat","source":"osm","osm_id":12230168911},
 {"locatieNaam":"Budbee","straatNaam":"","straatNr":"","postcode":"","city":"","latitude":51.5700917,"longitude":5.0545188,"puntType":"automaat","source":"osm","osm_id":12255248092},
@@ -236,5 +234,9 @@
 {"locatieNaam":"Budbee","straatNaam":"","straatNr":"","postcode":"","city":"","latitude":52.0284828,"longitude":5.0806175,"puntType":"automaat","source":"osm","osm_id":13468014636},
 {"locatieNaam":"Budbee","straatNaam":"","straatNr":"","postcode":"","city":"","latitude":52.0504929,"longitude":6.1018568,"puntType":"automaat","source":"osm","osm_id":13483866373},
 {"locatieNaam":"Budbee","straatNaam":"","straatNr":"","postcode":"","city":"","latitude":52.1399126,"longitude":6.202405,"puntType":"automaat","source":"osm","osm_id":13499127754},
-{"locatieNaam":"Budbee","straatNaam":"","straatNr":"","postcode":"","city":"","latitude":51.7936409,"longitude":4.2811234,"puntType":"automaat","source":"osm","osm_id":13694829287}
+{"locatieNaam":"Budbee","straatNaam":"","straatNr":"","postcode":"","city":"","latitude":51.7936409,"longitude":4.2811234,"puntType":"automaat","source":"osm","osm_id":13694829287},
+{"locatieNaam":"Budbee","straatNaam":"","straatNr":"","postcode":"","city":"","latitude":52.1934073,"longitude":4.42224,"puntType":"automaat","source":"osm","osm_id":14092003811},
+{"locatieNaam":"Budbee","straatNaam":"","straatNr":"","postcode":"","city":"","latitude":52.0663054,"longitude":4.2452611,"puntType":"automaat","source":"osm","osm_id":14378872278},
+{"locatieNaam":"Budbee Pakketkluis","straatNaam":"","straatNr":"","postcode":"","city":"","latitude":51.7248211,"longitude":5.8681141,"puntType":"automaat","source":"osm","osm_id":14402872322},
+{"locatieNaam":"Budbee","straatNaam":"Stoepemaheerd","straatNr":"21","postcode":"9737TL","city":"","latitude":53.2462457,"longitude":6.588066,"puntType":"automaat","source":"osm","osm_id":14506528001}
 ]}
