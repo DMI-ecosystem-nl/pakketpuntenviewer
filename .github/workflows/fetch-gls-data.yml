@@ -11,6 +11,10 @@ on:
         type: boolean
         default: false
 
+# The repo default token is read-only; the commit step pushes data back to main.
+permissions:
+  contents: write
+
 jobs:
   fetch-gls:
     runs-on: ubuntu-latest
