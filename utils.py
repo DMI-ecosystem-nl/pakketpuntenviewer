@@ -279,9 +279,15 @@ GEMEENTE_CODE_MAPPING = {
 # request without a User-Agent, and every mirror rate-limits with 429, so the
 # name and the backoff below are load-bearing rather than politeness: the
 # Budbee OSM source silently returned nothing for weeks without them.
+#
+# The backup was overpass.kumi.systems (now overpass.private.coffee). On 21 Dec
+# 2026 it answered with an error page, or with data last updated 31 May 2026:
+# worse than no backup. OSM France's server returned the same 108 Budbee nodes
+# as the main one, with same-day data. It is not on the OSM wiki's list of
+# public instances, so its usage policy is unknown; keep traffic light.
 OVERPASS_SERVERS = (
     "https://overpass-api.de/api/interpreter",
-    "https://overpass.kumi.systems/api/interpreter",
+    "https://overpass.openstreetmap.fr/api/interpreter",
 )
 OVERPASS_USER_AGENT = "pakketpunten_boundary_fetcher/1.0"
 
