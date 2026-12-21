@@ -80,6 +80,10 @@ def fetch_from_dpd_cache() -> List[Dict]:
     return budbee_locs
 
 
+class OverpassUnavailable(RuntimeError):
+    """Overpass could not be reached, or answered with an error."""
+
+
 def fetch_from_osm() -> List[Dict]:
     """
     Fetch Budbee locations from OpenStreetMap via Overpass API.
@@ -88,6 +92,14 @@ def fetch_from_osm() -> List[Dict]:
     -------
     list of dict
         Budbee locations from OSM
+
+    Raises
+    ------
+    OverpassUnavailable
+        When no mirror gave a usable answer. Saving the DPD part alone would
+        drop the OSM-only lockers (~90 of ~240): on 21 Dec 2026 an outage
+        saved 148, and the cache guard accepted it because a blocked 149
+        from an earlier outage "confirmed" the drop.
     """
     overpass_query = """
     [out:json][timeout:60];
@@ -106,8 +118,13 @@ def fetch_from_osm() -> List[Dict]:
     try:
         data = overpass_post(overpass_query)
     except ValueError as e:
-        print(f"   ❌ {e}")
-        return []
+        raise OverpassUnavailable(str(e)) from e
+
+    # A query that hits its own timeout still comes back as HTTP 200, with a
+    # "remark" and whatever partial result it had: not a complete answer.
+    remark = data.get('remark', '')
+    if 'error' in remark.lower():
+        raise OverpassUnavailable(f"Overpass answered with an error: {remark}")
 
     elements = data.get('elements', [])
     locations = []
@@ -295,7 +312,13 @@ def main():
     print(f"Time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     print()
 
-    locations = fetch_all_budbee_locations()
+    try:
+        locations = fetch_all_budbee_locations()
+    except OverpassUnavailable as e:
+        print(f"   ❌ {e}")
+        print()
+        print("❌ OpenStreetMap source unavailable; cache not updated")
+        return 1
 
     if not locations:
         print()

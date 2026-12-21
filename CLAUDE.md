@@ -208,6 +208,10 @@ a carrier genuinely shrinks (Amazon sat eight weeks behind a stale 2180 baseline
 - Each run's count is appended to `data/fetch_history.json`, committed to the repo.
 - A large drop that **repeats** on the next run, within 5%, is accepted as the new
   baseline. One-off blips stay blocked; sustained change gets through after two runs.
+  The blocked run must be at most 14 days old (`CONFIRM_MAX_AGE_DAYS`): a stale
+  one, say from weeks of failed pushes, confirms nothing.
+- Budbee fails without saving when Overpass is down, rather than saving the DPD
+  part alone (~150 of ~240), which the guard could then mistake for a real drop.
 - A fetch of 0 locations is never saved, and never confirmable.
 - `CACHE_GUARD_FORCE=1` accepts the new count immediately. Both fetch workflows
   expose this as a `force_save` input on `workflow_dispatch`.

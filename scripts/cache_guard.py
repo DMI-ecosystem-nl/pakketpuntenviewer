@@ -9,8 +9,9 @@ The guard is self-healing. Blocking forever would freeze a cache whenever a
 carrier genuinely shrinks -- which is exactly what happened to Amazon, stuck
 for eight weeks against a 2180 baseline while every run since fetched ~1200.
 So each run's count is appended to data/fetch_history.json, and a large drop
-that *repeats* on the next run (within CONFIRM_TOLERANCE_PCT) is accepted as
-the new baseline. One-off blips stay blocked; sustained change gets through
+that *repeats* on the next run (within CONFIRM_TOLERANCE_PCT, and no more
+than CONFIRM_MAX_AGE_DAYS after the blocked one) is accepted as the new
+baseline. One-off blips stay blocked; sustained change gets through
 after two runs.
 
 Set CACHE_GUARD_FORCE=1 to accept a new baseline immediately, for when you
@@ -48,6 +49,13 @@ THRESHOLD_PCT = 20
 # rather than a blip, so the lower count becomes the new baseline. Weekly
 # runs normally drift 1-3%, so 5% confirms without rubber-stamping a slide.
 CONFIRM_TOLERANCE_PCT = 5
+
+# ...and only when the blocked run is recent. Weekly runs leave 7 days between
+# them; 14 allows one missed week. Older than that, the two counts are not a
+# repeat but two separate events: Budbee's blocked 149 of 16 Nov 2026 (an
+# Overpass outage) sat unchallenged for five weeks while pushes failed, then
+# "confirmed" another outage's 148 on 21 Dec.
+CONFIRM_MAX_AGE_DAYS = 14
 
 # Per-carrier count history, committed to the repo so it survives the runner.
 HISTORY_PATH = Path(__file__).parent.parent / "data" / "fetch_history.json"
@@ -125,19 +133,35 @@ def _record_run(carrier: str, count: int, saved: bool) -> None:
         print(f"  WARNING: could not write {HISTORY_PATH.name}: {exc}")
 
 
+def _run_age_days(run: Dict[str, Any]) -> Optional[float]:
+    """Days since a history entry's "at", or None when it is missing or unreadable."""
+    try:
+        at = datetime.fromisoformat(str(run["at"]).replace("Z", "+00:00"))
+    except (KeyError, ValueError):
+        return None
+    if at.tzinfo is None:
+        at = at.replace(tzinfo=timezone.utc)
+    return (datetime.now(timezone.utc) - at).total_seconds() / 86400
+
+
 def _blocked_previous_count(carrier: str) -> Optional[int]:
     """
-    The count of the immediately preceding run, if that run was blocked.
+    The count of the immediately preceding run, if that run was blocked
+    within the last CONFIRM_MAX_AGE_DAYS.
 
     Deliberately only the last entry: two *consecutive* blocked runs agreeing
     is the signal. An older blocked count that happens to match would confirm
-    across an unrelated recovery.
+    across an unrelated recovery. For the same reason a stale blocked run, or
+    one whose date cannot be read, confirms nothing.
     """
     runs = _load_history().get(carrier, {}).get("runs") or []
     if not runs:
         return None
     last = runs[-1]
     if last.get("saved"):
+        return None
+    age = _run_age_days(last)
+    if age is None or age > CONFIRM_MAX_AGE_DAYS:
         return None
     count = last.get("count")
     return count if isinstance(count, int) and count > 0 else None
