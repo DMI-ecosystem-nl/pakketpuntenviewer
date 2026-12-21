@@ -38,7 +38,7 @@ const nextConfig: NextConfig = {
               "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: blob: https://queue.simpleanalyticscdn.com https://logo.clearbit.com https://*.tile.openstreetmap.org https://unpkg.com https://server.arcgisonline.com",
               "font-src 'self' data:",
-              "connect-src 'self' https://queue.simpleanalyticscdn.com https://*.cartocdn.com",
+              "connect-src 'self' https://queue.simpleanalyticscdn.com https://scripts.simpleanalyticscdn.com https://*.cartocdn.com",
               "worker-src 'self' blob:",
               "child-src 'self' blob:",
               "frame-ancestors *",
@@ -63,7 +63,7 @@ const nextConfig: NextConfig = {
               "style-src 'self' 'unsafe-inline'", // Required for dynamic styles
               "img-src 'self' data: blob: https://queue.simpleanalyticscdn.com https://logo.clearbit.com https://*.tile.openstreetmap.org https://unpkg.com https://server.arcgisonline.com",
               "font-src 'self' data:",
-              "connect-src 'self' https://queue.simpleanalyticscdn.com https://*.cartocdn.com", // Required for Simple Analytics
+              "connect-src 'self' https://queue.simpleanalyticscdn.com https://scripts.simpleanalyticscdn.com https://*.cartocdn.com", // Required for Simple Analytics
               "worker-src 'self' blob:", // Required for ReDoc search workers
               "child-src 'self' blob:", // Required for ReDoc search workers
               "frame-ancestors 'none'",
